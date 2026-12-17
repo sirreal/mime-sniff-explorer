@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>MIME Sniffing Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="sniff.js"></script>
+<script defer src="app.js"></script>
+<header><div class="row">
+  <h1><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3046d4"/><path stroke="white" stroke-width="2.6" d="M8 9v16m6-16v10m6-10v16m6-16v10"/><path stroke="#9ff8dc" stroke-width="3" d="M14 22v3m12-3v3"/></svg>MIME Sniffing Explorer</h1>
+  <div class="actions"><a href="https://mimesniff.spec.whatwg.org/" target="_blank" rel="noopener">Standard ↗</a><button id="share" title="Include the current header bytes in a link">Copy link</button></div>
+</div></header>
+<main>
+<div id="notice" role="status" hidden></div>
+<section id="inputs">
+ <div class="row"><h2>Resource</h2>
+ <select id="samples" aria-label="Examples"><option value="">Examples…</option></select></div>
+ <div class="pair">
+  <label>Content-Type<input type="text" id="header" placeholder="No header" spellcheck="false" autocomplete="off"></label>
+  <label>Context<select id="context"><option value="browsing">Browsing</option><option value="image">Image</option><option value="media">Audio or video</option><option value="font">Font</option><option value="plugin">Plugin</option><option value="track">Text track</option><option value="manifest">Cache manifest</option></select></label>
+ </div>
+ <div class="row"><label class="flag"><input type="checkbox" id="nosniff"> No-sniff flag</label><span id="parsed"></span></div>
+ <div class="row"><h3><label for="source">Resource bytes</label></h3>
+  <div class="tabs"><button id="hex" aria-pressed="true">Hex</button><button id="text" aria-pressed="false">UTF-8</button></div></div>
+ <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" rows="5"></textarea>
+ <p id="error" role="alert" hidden></p>
+ <div class="row"><button id="open">Choose file</button><span id="name">or drop a file anywhere</span><input id="file" type="file" hidden></div>
+ <div class="range"><label for="limit">Bytes read</label><input type="range" id="limit" min="0" value="0" max="0"><output id="count" for="limit"></output></div>
+</section>
+<section id="result">
+ <div id="answer" aria-live="polite"><h3>Computed MIME type</h3><strong id="type"></strong></div>
+ <h2>Decision trace</h2>
+ <ol id="trace"></ol>
+</section>
+<section id="inspect">
+ <div class="row"><h2>Byte comparison</h2><select id="patterns" aria-label="Inspect a tested signature"></select></div>
+ <p id="detail"></p>
+ <div id="scroll"><table><tbody id="grid"></tbody></table></div>
+ <p id="legend">Each byte is ANDed with the mask. <b>FF</b> compares all bits, <b>DF</b> ignores ASCII case and <b>00</b> ignores the value. <b>TT</b> accepts a space or “&gt;”. Offsets start at zero.</p>
+</section>
+<footer>Local model of the <a href="https://mimesniff.spec.whatwg.org/">WHATWG MIME Sniffing Standard</a>. Reads up to 1,445 bytes. Files stay local. Copied links include the input bytes. <details><summary>Scope</summary><p>Uses one HTTP header and assumes support for supplied image and media types. WebM uses the DocType length. MP3 without ID3 is omitted. Browser behavior, Fetch blocking and file validity are outside this model. UTF-8 editing requires bytes that a text area can preserve.</p></details></footer>
+</main>
+</html>
