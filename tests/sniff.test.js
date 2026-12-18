@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { sniff, parseType } = require('./site/sniff');
+const { sniff, parseType } = require('../site/sniff');
 const via = (s,...args) => sniff(Buffer.from(s,'latin1'),...args).type;
 
 test('type normalization, duplicate parameters, quoted semicolons', () => {
