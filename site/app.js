@@ -85,7 +85,7 @@ function draw() {
     const m = check?.mask[k], y = check?.pattern[k];
     const z = m !== undefined && x !== undefined ? x & m : undefined;
     const state = m === undefined ? (i === result.position ? 'no' : '') :
-      x === undefined ? 'no' : m === 0 ? 'skip' : (y === 'TT' ? x===32 || x===62 : y===z) ? 'yes' : 'no';
+      x === undefined ? 'no' : m === 0 ? 'ignored' : (y === 'TT' ? x===32 || x===62 : y===z) ? 'yes' : 'no';
     cell(offset,'td',i);
     cell(ascii,'td',x === 32 ? '␣' : x>=33 && x<=126 ? String.fromCharCode(x) : '·');
     cell(input,'td',fmt(x),state);
@@ -191,5 +191,10 @@ function restore() {
     load(b,asText && utf8(b) !== null,limit);
   } catch { choose(0); notice('Invalid link. Showing the first example.'); }
 }
+// Keep the shared example in the fragment when moving focus.
+document.querySelector('a.skip').onclick = event => {
+  event.preventDefault();
+  $('main').focus();
+};
 window.onhashchange = restore;
 restore();
