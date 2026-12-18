@@ -1,12 +1,9 @@
 main {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem}
-h1,.actions,#inspect,footer,#notice {grid-column:1/-1}
-h1 {margin-bottom:0}
+#inspect,footer,#notice {grid-column:1/-1}
 h2,h3,p,ol {margin:0}
 h3,h3 label {font-size:1.125rem}
-.row,.actions,.flag,.range,.tabs {display:flex;align-items:center;gap:0.75rem}
-.actions {justify-content:center;font-size:1rem}
-.row,.actions {flex-wrap:wrap}
-.row {justify-content:space-between}
+.row,.flag,.range,.tabs {display:flex;align-items:center;gap:0.75rem}
+.row {justify-content:space-between;flex-wrap:wrap}
 select,summary {cursor:pointer}
 label:not(.flag) {font-weight:bold}
 section {min-width:0}

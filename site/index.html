@@ -10,7 +10,7 @@
 <script defer src="sniff.js"></script>
 <script defer src="app.js"></script>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="site-header">
 	<nav class="site-nav" aria-label="sirre.al">
 		<ul>
 			<li><b><a href="https://sirre.al/" rel="home"><svg aria-hidden="true" viewBox="0 0 48 48" shape-rendering="crispEdges">
@@ -29,11 +29,12 @@
 			<li><a href="https://sirre.al/fun/">Fun</a></li>
 		</ul>
 	</nav>
-	<hr>
+	<h1 id="tool-title">MIME Sniffing Explorer</h1>
+	<div class="site-actions">
+		<button id="share" title="Include the current header bytes in a link">Copy link</button>
+	</div>
 </header>
-<main id="main" tabindex="-1">
-  <h1>MIME Sniffing Explorer</h1>
-  <div class="actions"><a href="https://mimesniff.spec.whatwg.org/" target="_blank" rel="noopener">Standard ↗</a><button id="share" title="Include the current header bytes in a link">Copy link</button></div>
+<main id="main" tabindex="-1" aria-labelledby="tool-title">
 <div id="notice" role="status" hidden></div>
 <section id="inputs">
  <div class="row"><h2>Resource</h2>
