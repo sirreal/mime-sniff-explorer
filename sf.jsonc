@@ -1,0 +1,11 @@
+{
+	"$schema": "https://spacefast.com/schemas/sf.json",
+	// Publish only the site. No build or install step.
+	"build": {
+		"outputDirectory": "site"
+	},
+	"meta": {
+		"title": "MIME Sniffing Explorer",
+		"description": "Trace the WHATWG MIME Sniffing algorithm on a file or hex bytes. See which signatures match, compare masks byte by byte, and test the effect of the Content-Type header, the no-sniff flag and the byte limit."
+	}
+}
