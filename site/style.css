@@ -1,7 +1,7 @@
 main {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem}
 #inspect,footer,#notice {grid-column:1/-1}
 h2,h3,p,ol {margin:0}
-h3,h3 label {font-size:1.125rem}
+h3 label {font-size:inherit}
 .row,.flag,.range,.tabs {display:flex;align-items:center;gap:0.75rem}
 .row {justify-content:space-between;flex-wrap:wrap}
 select,summary {cursor:pointer}
@@ -15,12 +15,13 @@ input[type=text],textarea,#type,#parsed,#count,table,#legend b {font-family:var(
 .flag {gap:0.4rem;white-space:nowrap}
 .flag input {height:1rem;width:1rem;margin:0}
 .flag:has(:disabled) {color:#555}
-#parsed,#name,#count,footer,#legend {font-size:1rem;color:#333;overflow-wrap:anywhere}
+#parsed,#name,#count,#legend {font-size:1rem}
+#parsed,#name,#count,footer,#legend {color:#333;overflow-wrap:anywhere}
 #parsed {flex:1;text-align:right}
 #name {max-width:65%;text-align:right}
 .tabs {gap:0}
 .tabs [aria-pressed=true] {border-style:inset;background:white;font-weight:bold}
-textarea {resize:vertical;line-height:1.5;width:100%;min-height:6rem}
+textarea {resize:vertical;font-size:var(--code-size);line-height:1.4;width:100%;min-height:6rem}
 .range,#inspect,footer {border-top:1px solid #888;padding-top:0.75rem}
 #limit {flex:1;min-width:0}
 #answer,#trace {background:white;border:1px solid #888;padding:0.75rem}
